@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.jpg">
+</head>
+<body>
+
+  <div class="body">
+    <h2>Student Login</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required class="bn"/><br><br>
+      <input type="password" id="password" placeholder="Password" required class="bn" /><br><br>
+      <button type="submit" class="btn">Login</button>
+    </form><br><br>
+    <p>Don't have an account? <a href="register.html" class="bn">Sign Up</a></p>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-auth.js";
+
+    const firebaseConfig = {
+    apiKey: "AIzaSyB5cJxvrFtO8f-jmJ4zItJMfVzl1ZyzJ7s",
+    authDomain: "class-2bc6b.firebaseapp.com",
+    projectId: "class-2bc6b",
+    storageBucket: "class-2bc6b.firebasestorage.app",
+    messagingSenderId: "574398789744",
+    appId: "1:574398789744:web:e028d6e83bcb8454059cb5",
+    measurementId: "G-383S09459H"
+  };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const form = document.getElementById("loginForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        alert("Login successful!");
+        window.location.href = "class.html"; // Redirect to your main/home page
+      } catch (error) {
+        alert("Login failed: " + error.message);
+      }
+    });
+  </script>
+
+</body>
+</html>

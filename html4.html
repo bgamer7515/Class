@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>〖ᴷⁱⁿᴳJøe√√</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.jpg">
+</head>
+<body>
+    <div class="body">
+        <header>
+        <h1>〖ᴷⁱⁿᴳJøe√√</h1>
+    </header>
+    <section >
+        <div class="container">
+            <button class="logout-btn" onclick="showVideo('video19')">HTML 19</button>
+            <br> <strong>Form 5</strong>
+            <div id="video19" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h19.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br>
+            <button class="logout-btn" onclick="showVideo('video20')">HTML 20</button>
+            <br> <strong>Bonus Class</strong>
+            <div id="video20" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h20.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br><br>
+            
+            <a href="html3.html" class="previous">Previous</a>
+            
+            
+        </div>
+    </section>
+    <a href="class.html" class="logout-btn">Back</a>
+    
+    </div>
+    <script>
+  function showVideo(id) {
+    const allVideos = document.querySelectorAll('.video');
+    allVideos.forEach(v => v.style.display = 'none');
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.style.display = 'block';
+    }
+  }
+    </script>
+</body>
+</html>

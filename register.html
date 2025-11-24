@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.jpg">
+</head>
+<body>
+
+  <div class="body">
+    <h2>Student Registration</h2>
+    <form id="registerForm">
+      <input type="text" id="fullName" placeholder="Full Name" required class="bn"/><br><br>
+      <input type="email" id="email" placeholder="Email" required class="bn"/><br><br>
+      <input type="password" id="password" placeholder="Password" required class="bn"/><br><br>
+      <button type="submit" class="btn">Register</button>
+    </form><br><br>
+    <p>Already have an account? <a href="login.html" class="bn">Log In</a></p>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-auth.js";import { getFirestore, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+    apiKey: "AIzaSyB5cJxvrFtO8f-jmJ4zItJMfVzl1ZyzJ7s",
+    authDomain: "class-2bc6b.firebaseapp.com",
+    projectId: "class-2bc6b",
+    storageBucket: "class-2bc6b.firebasestorage.app",
+    messagingSenderId: "574398789744",
+    appId: "1:574398789744:web:e028d6e83bcb8454059cb5",
+    measurementId: "G-383S09459H"
+  };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("registerForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        await setDoc(doc(db, "students", user.uid), {
+          name,
+          email,
+          uid: user.uid,
+          registeredAt: new Date().toISOString()
+        });
+
+        alert("Registration successful!");
+        window.location.href = "login.html";
+      } catch (error) {alert("Error: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>

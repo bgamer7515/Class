@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>〖ᴷⁱⁿᴳJøe√√</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.jpg">
+</head>
+<body>
+    
+    <div class="body">
+       <header>
+    <h1>Welcome to ꧁☆*κɪɴɢ*☆꧂web design</h1>
+        </header>
+    <section >
+        <div class="container">
+            <img src="html.jpg" alt="htmllogo">
+            <br>
+            <a href="html1.html" class="logout-btn">
+                <strong>HTML</strong>
+            </a><br>
+            The language for building web pages
+        </div>
+    </section>
+    <section>
+        <div class="container">
+            <img src="css.jpg" alt="csslogo">
+            <br>
+            <a href="css1.html" class="logout-btn">
+                <strong>CSS</strong>
+            </a><br>
+            The language for styling web pages
+        </div>
+    </section>
+    <section>
+        <div class="container">
+            <img src="java.jpg" alt="jslogo">
+            <br>
+            <a href="js1.html" class="logout-btn">
+                <strong>JavaScript</strong>
+            </a><br>
+            The language for programming web pages
+        </div>
+    </section>
+    
+    <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+
+
+<script>
+  function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+      localStorage.removeItem("loggedInUser"); // Clear user data
+      window.location.href = "home.html"; // Redirect to login page
+    }
+  }
+</script>
+
+</body>
+</html>

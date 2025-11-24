@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>〖ᴷⁱⁿᴳJøe√√</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.jpg">
+</head>
+<body>
+    <div class="body">
+        <header>
+        <h1>〖ᴷⁱⁿᴳJøe√√</h1>
+    </header>
+    <section >
+        <div class="container">
+            <button class="logout-btn" onclick="showVideo('video7')">HTML 7</button>
+            <br> <strong>List 1</strong>
+            <div id="video7" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h7.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br>
+            <button class="logout-btn" onclick="showVideo('video8')">HTML 8</button>
+            <br> <strong>List 2</strong>
+            <div id="video8" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h8.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br>
+            <button class="logout-btn" onclick="showVideo('video9')">HTML 9</button>
+            <br> <strong>Bonus class</strong>
+            <div id="video9" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h9.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br>
+           <button class="logout-btn" onclick="showVideo('video10')">HTML 10</button>
+            <br> <strong>Table 1</strong>
+            <div id="video10" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h10.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br>
+            
+            <button class="logout-btn" onclick="showVideo('video11')">HTML 11</button>
+            <br> <strong>Table 2</strong>
+            <div id="video11" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h11.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br>
+            
+          <button class="logout-btn" onclick="showVideo('video12')">HTML 12</button>
+            <br> <strong>Table 3</strong> 
+            <div id="video12" class="video" style="display: none; margin-top: 20px;">
+                <video width="200" height="250" controls>
+                    <source src="h12.mp4" type="video/mp4">
+                </video>
+            </div>
+            <br><br><br>
+            
+            <a href="html1.html" class="previous">Previous</a>
+            <a href="html3.html" class="next">Next</a>
+            
+        </div>
+    </section>
+    <a href="class.html" class="logout-btn">Back</a>
+    
+    </div>
+    <script>
+  function showVideo(id) {
+    const allVideos = document.querySelectorAll('.video');
+    allVideos.forEach(v => v.style.display = 'none');
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.style.display = 'block';
+    }
+  }
+    </script>
+</body>
+</html>
